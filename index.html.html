@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MathLab – Révision interactive : Fonctions, limites, continuité, dérivées</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--bd:#e2e8f0;--fg:#0f172a;--mut:#64748b;--ind:#4f46e5;--indl:#eef2ff;--gr:#059669;--grl:#ecfdf5;--am:#b45309;--aml:#fffbeb;--rd:#e11d48;--rdl:#fff1f2;--dk:#0f172a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#141b34;--bd:#26304f;--fg:#e8ecfb;--mut:#93a0c4;--ind:#818cf8;--indl:#1e2550;--gr:#34d399;--grl:#0f2a24;--am:#fbbf24;--aml:#2c2410;--rd:#fb7185;--rdl:#2c1520;--dk:#e8ecfb}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#141b34;--bd:#26304f;--fg:#e8ecfb;--mut:#93a0c4;--ind:#818cf8;--indl:#1e2550;--gr:#34d399;--grl:#0f2a24;--am:#fbbf24;--aml:#2c2410;--rd:#fb7185;--rdl:#2c1520;--dk:#e8ecfb}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+.hi{max-width:1290px;margin:0 auto;padding:12px 16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{display:flex;gap:12px;align-items:center}.lg{width:42px;height:42px;border-radius:12px;background:var(--ind);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.logo b{font-size:20px;font-weight:800}.logo small{display:block;color:var(--mut);font-size:12.5px;line-height:1.2}
+.pill{background:var(--indl);color:var(--ind);font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+#tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+.tab{display:flex;gap:8px;align-items:center;border:0;background:none;font:600 14px Inter,sans-serif;color:var(--fg);padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--ind);color:#fff}.bg{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--grl);color:var(--gr)}.bi{background:var(--indl);color:var(--ind)}.tab.on .bg,.tab.on .bi{background:rgba(255,255,255,.2);color:#fff}
+main{max-width:1290px;margin:0 auto;padding:24px 16px 60px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px 26px;margin-bottom:18px}
+.top{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1,h2,h3,h4{margin:0;line-height:1.25}h2{font-size:23px;font-weight:800}h3{font-size:17px;font-weight:700}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.tag{display:inline-block;background:var(--indl);color:var(--ind);font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
+button,select,input{font:inherit;color:inherit}
+.chip{border:0;background:var(--bg);color:var(--fg);font:600 12.5px Inter;padding:6px 13px;border-radius:99px;cursor:pointer}.chip.on{background:var(--dk);color:var(--bg)}
+.btn,select{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}.pri{background:var(--ind);color:#fff;border-color:var(--ind)}.dk{background:var(--dk);color:var(--bg);border-color:var(--dk)}.ok{background:var(--gr);color:#fff;border-color:var(--gr)}.am{background:var(--aml);color:var(--am);border-color:#fcd34d}
+:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.chh{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:-22px -26px 20px;padding:20px 26px;border-bottom:1px solid var(--bd);border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--indl),transparent)}
+.num{width:38px;height:38px;border-radius:10px;color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.it{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.it h4{font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.m{font-family:"Cambria Math",Georgia,serif;font-style:italic;background:var(--indl);color:var(--ind);padding:1px 6px;border-radius:6px}
+.box{border:1px solid var(--bd);border-left:4px solid var(--ind);background:var(--indl);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--bd);padding:5px 8px;text-align:left}
+.fc{min-height:300px;border-radius:18px;border:2px solid var(--bd);background:var(--card);padding:26px 34px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.fc.back{background:linear-gradient(135deg,#4f46e5,#4338ca);color:#fff;border-color:#4338ca}.fc .t{display:flex;justify-content:space-between;font-size:12.5px;opacity:.85}
+.fc p{font-size:21px;font-weight:700;margin:0}.fc.back p{font-weight:500}
+.mid{max-width:760px;margin:0 auto}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.rs{justify-content:space-between}
+.prog{height:7px;background:var(--bg);border-radius:9px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--ind);transition:width .25s}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:12px 16px;margin:10px 0;cursor:pointer}
+.opt .l{width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.opt.sel{border-color:var(--ind);background:var(--indl)}.opt.sel .l{background:var(--ind);color:#fff}
+.opt.good{border-color:var(--gr);background:var(--grl)}.opt.good .l{background:var(--gr);color:#fff}
+.opt.bad{border-color:var(--rd);background:var(--rdl)}.opt.bad .l{background:var(--rd);color:#fff}.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14px}.fb.g{background:var(--grl);border:1px solid var(--gr)}.fb.r{background:var(--rdl);border:1px solid var(--rd)}
+.res{border-radius:12px;padding:13px 16px;margin:10px 0;font-size:13.5px}.res.g{background:var(--grl);border:1px solid var(--gr)}.res.r{background:var(--rdl);border:1px solid var(--rd)}
+.res b.q{font-size:14px}.tg{float:right;font-size:12px;font-weight:700;padding:1px 10px;border-radius:6px}.g .tg{color:var(--gr);background:var(--grl)}.r .tg{color:var(--rd);background:var(--rdl)}
+.big{text-align:center;padding:16px 0}.big div{font-size:34px;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:820px){.two{grid-template-columns:1fr}.panel{padding:18px}.chh{margin:-18px -18px 18px;padding:16px 18px}}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.stat div{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;background:var(--indl)}.stat small{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mut)}.stat b{display:block;font:600 20px ui-monospace,monospace}
+input[type=text]{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:9px 12px;font:14px ui-monospace,monospace}
+svg{width:100%;height:auto;background:var(--card);border:1px solid var(--bd);border-radius:12px}
+kbd{background:var(--bg);border:1px solid var(--bd);border-radius:5px;padding:0 6px;font-size:12px}
+</style></head><body>
+<header><div class="hi"><div class="logo"><div class="lg">f(x)</div><div><b>MathLab</b><span class="pill">Analyse</span><small>Fonctions, limites, continuité &amp; dérivées</small></div></div><nav id="tabs"></nav></div></header>
+<main id="v"></main>
+<script>
+const $=s=>document.querySelector(s);
+const ST={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const m=t=>`<span class="m">${t}</span>`;
+const COURS=[
+["Domaine et parité",`<p>Une fonction f : U → ℝ avec U ⊂ ℝ (intervalle ou réunion d’intervalles) ; U est le <b>domaine de définition</b>. Ex : 1/x est définie sur ℝ*.</p>
+<div class=box><b>Paire</b> : ${m("f(−x) = f(x)")} (x², cos x, |x|) → courbe symétrique par rapport à l’axe y.<br><b>Impaire</b> : ${m("f(−x) = −f(x)")} (x³, 1/x, sin x) → symétrique par rapport à l’origine.<br><span class=mut>L’intervalle doit être symétrique par rapport à 0.</span></div>`],
+["Majorée, minorée, bornée",`<p>${m("∃M ∀x∈U f(x) ≤ M")} : majorée · ${m("∃m ∀x∈U f(x) ≥ m")} : minorée.</p><p><b>Bornée</b> = majorée et minorée, c’est-à-dire f(x) ∈ [m ; M] pour tout x.</p><p>Constante : ${m("∃a ∀x f(x)=a")} · nulle : ∀x f(x)=0.</p>`],
+["Monotonie et périodicité",`<div class=box>Croissante : ${m("x ≤ y ⇒ f(x) ≤ f(y)")}<br>Strictement croissante : x &lt; y ⇒ f(x) &lt; f(y)<br>Décroissante : x ≤ y ⇒ f(x) ≥ f(y) · strictement : x &lt; y ⇒ f(x) &gt; f(y)<br>Monotone = croissante ou décroissante.</div>
+<p><b>Périodique</b> de période T&gt;0 : ${m("∀x f(x+T) = f(x)")}. Le graphe est invariant par translation de vecteur T·i. sin et cos : 2π-périodiques ; tan : π-périodique.</p>`],
+["Injective, surjective, bijective",`<div class=box><b>Injective</b> : ${m("f(x)=f(x′) ⇒ x=x′")} (chaque image a au plus un antécédent).<br><b>Surjective</b> : ${m("∀y∈F ∃x∈E y=f(x)")} (au moins un antécédent).<br><b>Bijective</b> : ${m("∀y∈F ∃!x∈E y=f(x)")} = injective <u>et</u> surjective.</div>`],
+["Opérations et composition",`<p>Somme (f+g)(x)=f(x)+g(x), produit (f·g)(x)=f(x)g(x), multiplication par un scalaire (λf)(x)=λf(x).</p>
+<div class=box>Composée : ${m("(g∘f)(x) = g(f(x))")} possible seulement si f(x) ∈ D<sub>g</sub>. En général g∘f ≠ f∘g.<br>${m("D(f∘g) = {x ∈ D_g | g(x) ∈ D_f}")}</div>
+<p><b>Sens de variation de g∘f</b> : même sens ⇒ croissante ; sens contraires ⇒ décroissante.</p>
+<div class=sc><table><tr><th>f</th><th>g</th><th>g∘f</th></tr><tr><td>↗</td><td>↗</td><td>↗</td></tr><tr><td>↗</td><td>↘</td><td>↘</td></tr><tr><td>↘</td><td>↗</td><td>↘</td></tr><tr><td>↘</td><td>↘</td><td>↗</td></tr></table></div>
+<p>Exemple : f(x)=x²−2x+1, g(x)=3x−2 → f(g(x)) = 9x²−18x+9 et g(f(x)) = 3x²−6x+1.</p>`],
+["Fonction réciproque",`<div class=box>g est la réciproque de f si ${m("f(g(y))=y")} ∀y et ${m("g(f(x))=x")} ∀x. On note f⁻¹ (≠ 1/f !).<br>Domaine de f⁻¹ = image de f ; image de f⁻¹ = domaine de f.</div>
+<p><b>Méthode</b> : 1) résoudre y=f(x) en x, on obtient x=g(y) ; 2) échanger les noms : y=f⁻¹(x).</p>
+<p>Ex : f(x)=4x+1 → x=(y−1)/4 → f⁻¹(x)=(x−1)/4. Ex : f(x)=x² sur x&gt;0 → f⁻¹(x)=√x.</p>
+<p>Les courbes de f et f⁻¹ sont <b>symétriques par rapport à la droite y=x</b>.</p>`],
+["Limites : définition",`<div class=box>Limite finie en x₀ : ${m("∀ε>0 ∃δ>0 ∀x∈I |x−x₀|<δ ⇒ |f(x)−l|<ε")}<br>Remarque : |x−x₀|&lt;δ ⇔ x ∈ ]x₀−δ , x₀+δ[.</div>
+<p>Limite infinie en x₀ : ${m("∀A>0 ∃δ>0 |x−x₀|<δ ⇒ f(x)>A")} (limite +∞) ; avec f(x) &lt; −A pour −∞.</p>
+<p>Limite l en +∞ : ${m("∀ε>0 ∃B>0 x>B ⇒ |f(x)−l|<ε")} · limite +∞ en +∞ : ${m("∀A>0 ∃B>0 x>B ⇒ f(x)>A")}.</p>`],
+["Limites classiques et formes indéterminées",`<p>Pour n ≥ 1 : lim<sub>+∞</sub> xⁿ=+∞ ; lim<sub>−∞</sub> xⁿ = +∞ si n pair, −∞ si n impair ; lim 1/xⁿ = 0 en ±∞.</p>
+<div class=box>P de degré n (a<sub>n</sub>&gt;0), Q de degré m (b<sub>m</sub>&gt;0), en +∞ : P/Q → +∞ si n&gt;m ; a<sub>n</sub>/b<sub>m</sub> si n=m ; 0 si n&lt;m.</div>
+<p><b>Formes indéterminées</b> : ${m("+∞ − ∞")} ${m("∞/∞")} ${m("0/0")} ${m("0·∞")} ${m("1^∞")} ${m("0⁰")} ${m("∞⁰")}</p>`],
+["Limites à droite et à gauche",`<p>Limite à droite : lim<sub>x→x₀, x&gt;x₀</sub> f = lim<sub>x₀⁺</sub> f. À gauche : x&lt;x₀, notée lim<sub>x₀⁻</sub> f.</p>
+<div class=box>f a une limite en x₀ ⇒ limites à gauche et à droite égales. Réciproquement, si elles existent, sont égales et valent f(x₀) (f définie en x₀), alors f a une limite en x₀.</div>
+<p>Ex : partie entière E en x=2 : lim<sub>2⁺</sub> E = 2, lim<sub>2⁻</sub> E = 1 → pas de limite en 2.</p>`],
+["Propriétés des limites",`<ol><li><b>Unicité</b> : si la limite existe, elle est unique.</li><li><b>Opérations</b> (limites finies l, l′) : lim(λf)=λl, lim(f+g)=l+l′, lim(fg)=ll′, lim 1/f = 1/l si l≠0. Si lim f=±∞ alors lim 1/f=0.</li><li><b>Composée</b> : lim<sub>x₀</sub> f = l et lim<sub>l</sub> g = l′ ⇒ lim<sub>x₀</sub> g∘f = l′.</li><li><b>Comparaison</b> : f≤g ⇒ l≤l′ ; f≤g et lim f=+∞ ⇒ lim g=+∞.</li></ol>
+<div class=box><b>Théorème des gendarmes</b> : ${m("f ≤ g ≤ h")} et lim f = lim h = l ⇒ lim g = l.</div>`],
+["Continuité",`<div class=box>f continue en x₀ ∈ I : ${m("∀ε>0 ∃δ>0 |x−x₀|<δ ⇒ |f(x)−f(x₀)|<ε")}, soit : f a une limite en x₀ et elle vaut f(x₀). Continue sur I = continue en tout point de I.</div>
+<p>Intuitivement : on trace le graphe sans lever le crayon (pas de saut).</p>
+<p><b>Continues</b> : constantes, √x sur [0,+∞[, sin, cos sur ℝ, |x|, exp sur ℝ, ln sur ]0,+∞[. La partie entière n’est pas continue aux entiers.</p>
+<p><b>Stabilité</b> : λf, f+g, f×g continues ; 1/f continue si f(x₀)≠0 ; g∘f continue en x₀ si f continue en x₀ et g continue en f(x₀).</p>`],
+["Théorème des valeurs intermédiaires",`<div class=box><b>1ᵉʳ corollaire</b> : f continue sur [a,b] et ${m("f(a)·f(b) < 0")} ⇒ il existe c ∈ ]a,b[ tel que f(c)=0.</div>
+<p><b>2ᵉ corollaire</b> : f continue sur un intervalle I ⇒ f(I) est un intervalle.</p><p>⚠ L’image de [a,b] n’est <u>pas</u> forcément [f(a), f(b)].</p>`],
+["Dérivation",`<div class=box>${m("f′(x₀) = lim_{x→x₀} (f(x)−f(x₀)) / (x−x₀)")} = lim<sub>h→0</sub> (f(x₀+h)−f(x₀))/h. Dérivable ⇔ dérivées à droite et à gauche existent et sont égales.</div>
+<p>|x| en 0 : f′<sub>d</sub>(0)=1 ≠ f′<sub>g</sub>(0)=−1 → non dérivable. x² : f′(x₀)=2x₀.</p>
+<p><b>Tangente</b> en x₀ : ${m("y − f(x₀) = f′(x₀)(x − x₀)")} ; f′(x₀)=tan θ est la pente.</p>
+<p>Linéarité (αf+βg)′=αf′+βg′ · produit (fg)′=f′g+fg′ · quotient (f/g)′=(f′g−fg′)/g² · composée ${m("[f(g(x))]′ = g′(x)·f′(g(x))")} · puissance (f^g)′=[g ln f]′·f^g.</p>`],
+["Dérivées usuelles",`<div class=sc><table><tr><th>F</th><th>F′</th><th>F</th><th>F′</th></tr>
+<tr><td>xⁿ</td><td>n xⁿ⁻¹</td><td>√x</td><td>1/(2√x)</td></tr><tr><td>1/x</td><td>−1/x²</td><td>1/xⁿ</td><td>−n/xⁿ⁺¹</td></tr>
+<tr><td>sin x</td><td>cos x</td><td>cos x</td><td>−sin x</td></tr><tr><td>tan x</td><td>1+tan²x = 1/cos²x</td><td>exp x</td><td>exp x</td></tr>
+<tr><td>ln x</td><td>1/x</td><td>arcsin x</td><td>1/√(1−x²)</td></tr><tr><td>arccos x</td><td>−1/√(1−x²)</td><td>arctan x</td><td>1/(1+x²)</td></tr>
+<tr><td>ch x</td><td>sh x</td><td>sh x</td><td>ch x</td></tr><tr><td>th x</td><td>1−th²x</td><td>xᵅ</td><td>α xᵅ⁻¹</td></tr></table></div>
+<p>Avec u(x) : (uⁿ)′=n u′ uⁿ⁻¹ · (√u)′=u′/(2√u) · (ln u)′=u′/u · (exp u)′=u′ exp u · (sin u)′=u′cos u · (arctan u)′=u′/(1+u²).</p>`],
+["Rolle, extrema, l’Hôpital",`<div class=box><b>Rolle</b> : f continue sur [a,b], dérivable sur ]a,b[, ${m("f(a)=f(b)")} ⇒ ∃c∈]a,b[ tel que ${m("f′(c)=0")}.</div>
+<p>Maximum local en x₀ : ∃ intervalle I∋x₀ tel que ∀x∈I f(x) ≤ f(x₀) (minimum : ≥). <b>Point critique</b> : f′(x₀)=0.</p>
+<div class=box><b>Règle de l’Hôpital</b> : f,g dérivables, g,g′ ne s’annulent pas, lim f = lim g ∈ {0, ±∞} et lim f′/g′ existe (dans ℝ ∪ {±∞}) ⇒ ${m("lim f/g = lim f′/g′")}. Valable à gauche et à l’infini.</div>`]
+];
+const CARDS=[
+["Fonction paire ?","f(−x)=f(x) ; symétrie par rapport à l’axe des y (x², cos x, |x|)"],
+["Fonction impaire ?","f(−x)=−f(x) ; symétrie par rapport à l’origine (x³, 1/x, sin x)"],
+["Fonction bornée ?","Majorée ET minorée : ∃m,M ∀x m ≤ f(x) ≤ M"],
+["Fonction croissante ?","x ≤ y ⇒ f(x) ≤ f(y)"],
+["Fonction T-périodique ?","∀x f(x+T)=f(x). sin, cos : 2π ; tan : π"],
+["Fonction injective ?","f(x)=f(x′) ⇒ x=x′ (au plus un antécédent)"],
+["Fonction surjective ?","∀y∈F ∃x∈E y=f(x) (au moins un antécédent)"],
+["Fonction bijective ?","Injective et surjective : ∀y ∃! x y=f(x)"],
+["Domaine de g∘f ?","D = {x ∈ D_f | f(x) ∈ D_g}"],
+["f et g croissantes : sens de g∘f ?","Croissante. Sens contraires → décroissante"],
+["Comment trouver f⁻¹ ?","Résoudre y=f(x) en x, puis échanger x et y"],
+["Lien entre les graphes de f et f⁻¹ ?","Symétriques par rapport à la droite y=x"],
+["Définition ε–δ de lim f(x)=l en x₀","∀ε>0 ∃δ>0 ∀x∈I |x−x₀|<δ ⇒ |f(x)−l|<ε"],
+["Définition de lim f(x)=+∞ en x₀","∀A>0 ∃δ>0 |x−x₀|<δ ⇒ f(x)>A"],
+["Limite de P/Q en +∞ si deg P > deg Q ?","+∞ (si les coefficients dominants sont positifs). Égaux : a_n/b_m. Sinon 0"],
+["Les formes indéterminées","+∞−∞ ; ∞/∞ ; 0/0 ; 0·∞ ; 1^∞ ; 0⁰ ; ∞⁰"],
+["Théorème des gendarmes","f ≤ g ≤ h et lim f = lim h = l ⇒ lim g = l"],
+["Quand f a-t-elle une limite en x₀ ?","Si limites à gauche et à droite existent et sont égales (à f(x₀) si définie)"],
+["Définition de la continuité en x₀","lim_{x→x₀} f(x) = f(x₀)"],
+["TVI (1ᵉʳ corollaire)","f continue sur [a,b], f(a)f(b)<0 ⇒ ∃c∈]a,b[ f(c)=0"],
+["Image d’un intervalle par une fonction continue ?","C’est un intervalle (mais pas forcément [f(a),f(b)])"],
+["Définition de f′(x₀)","lim_{x→x₀} (f(x)−f(x₀))/(x−x₀) = lim_{h→0} (f(x₀+h)−f(x₀))/h"],
+["Équation de la tangente en x₀","y − f(x₀) = f′(x₀)(x − x₀)"],
+["(fg)′ ; (f/g)′ ; [f(g(x))]′","f′g+fg′ ; (f′g−fg′)/g² ; g′(x)·f′(g(x))"],
+["(√u)′ ; (ln u)′ ; (exp u)′","u′/(2√u) ; u′/u ; u′ exp(u)"],
+["(tan x)′ ; (arctan x)′ ; (arcsin x)′","1+tan²x ; 1/(1+x²) ; 1/√(1−x²)"],
+["Théorème de Rolle","f continue [a,b], dérivable ]a,b[, f(a)=f(b) ⇒ ∃c f′(c)=0"],
+["Règle de l’Hôpital","Si f/g est 0/0 ou ∞/∞ et lim f′/g′ existe, alors lim f/g = lim f′/g′"],
+["Point critique ?","Point x₀ où f′(x₀)=0"]
+];
+const QCM=[
+["Quelle fonction est impaire ?",["x²","cos x","sin x","|x|"],2,"sin(−x) = −sin x."],
+["Le domaine de définition de 1/x est…",["ℝ","ℝ*","]0,+∞[","ℝ \\ {1}"],1,"On exclut 0."],
+["Si f et g sont décroissantes, g∘f est…",["croissante","décroissante","constante","on ne peut pas savoir"],0,"Deux sens contraires au sens ‘décroissant’ se compensent : moins par moins = plus."],
+["Une fonction injective est telle que…",["tout y a au moins un antécédent","tout y a au plus un antécédent","f est croissante","f est paire"],1,"Injective : f(x)=f(x′) ⇒ x=x′."],
+["La réciproque de f(x)=4x+1 est…",["(x−1)/4","4x−1","1/(4x+1)","(x+1)/4"],0,"y=4x+1 ⇒ x=(y−1)/4."],
+["Les courbes de f et f⁻¹ sont symétriques par rapport à…",["l’axe des x","l’axe des y","y = x","l’origine"],2,"Symétrie par rapport à la première bissectrice."],
+["lim (2x²−x−2)/(3x²+2x+2) en 0 vaut…",["−1","2/3","0","+∞"],0,"Par substitution : −2/2 = −1."],
+["lim (2x²−x−2)/(3x²+2x+2) en +∞ vaut…",["+∞","1","2/3","0"],2,"Même degré : rapport des coefficients dominants 2/3."],
+["lim sin(1/x) quand x→+∞ vaut…",["0","1","+∞","n’existe pas"],0,"1/x→0 et sin est continue en 0 : sin 0 = 0."],
+["lim cos(x)/√x quand x→+∞ vaut…",["1","0","+∞","n’existe pas"],1,"Gendarmes : −1/√x ≤ cos x/√x ≤ 1/√x."],
+["Parmi ces formes, laquelle n’est PAS indéterminée ?",["0/0","+∞ − ∞","+∞ + ∞","0 · ∞"],2,"+∞ + ∞ = +∞."],
+["La partie entière E en x=2 : que dire ?",["limite = 2","limite = 1","pas de limite (2 ≠ 1)","continue"],2,"lim à droite = 2, à gauche = 1."],
+["Domaine de continuité de f(x)=1/sin x ?",["ℝ \\ {0}","ℝ \\ πℤ","ℝ","]0,π["],1,"sin x = 0 ⇔ x = kπ, pas seulement 0."],
+["Domaine de g(x)=1/√(x+1/2) ?",["x ≥ −1/2","x > −1/2","x ≠ −1/2","ℝ"],1,"Racine au dénominateur : x+1/2 > 0."],
+["Le TVI garantit une racine si…",["f(a)·f(b)>0","f continue et f(a)·f(b)<0","f dérivable","f croissante"],1,"Continue sur [a,b] avec changement de signe."],
+["L’image de [a,b] par une fonction continue est toujours [f(a),f(b)] ?",["Oui","Non, c’est un intervalle mais pas forcément celui-là","Non, ce n’est pas un intervalle","Seulement si f est paire"],1,"Ex : un graphe qui monte puis redescend."],
+["|x| en 0 est…",["dérivable, f′=0","dérivable, f′=1","non dérivable","non continue"],2,"f′_d(0)=1 ≠ f′_g(0)=−1."],
+["(f/g)′ =",["(f′g+fg′)/g²","(f′g−fg′)/g²","f′/g′","(fg′−f′g)/g²"],1,"Formule du quotient."],
+["La dérivée de ln(u) est…",["1/u","u′/u","u·u′","ln(u′)"],1,"(ln u)′ = u′/u."],
+["La tangente en x₀ a pour équation…",["y=f′(x₀)x","y−f(x₀)=f′(x₀)(x−x₀)","y=f(x₀)(x−x₀)","y−x₀=f′(x₀)(x−f(x₀))"],1,"Pente f′(x₀), passe par (x₀,f(x₀))."],
+["Rolle : quelles hypothèses ?",["continue sur [a,b], dérivable sur ]a,b[, f(a)=f(b)","dérivable sur [a,b] seulement","f(a)·f(b)<0","f croissante"],0,"Conclusion : ∃c, f′(c)=0."],
+["Règle de l’Hôpital : quand l’utiliser ?",["toujours","formes 0/0 ou ∞/∞","forme 1^∞ uniquement","si f=g"],1,"Et si lim f′/g′ existe."],
+["Dérivée de arctan(x) ?",["1/√(1−x²)","1/(1+x²)","−1/(1+x²)","1+tan x"],1,"Table des dérivées usuelles."],
+["Dérivée de √u ?",["1/(2√u)","u′/√u","u′/(2√u)","2u′√u"],2,"(√u)′ = u′/(2√u)."]
+];
+const EXO=[
+["lim (2x²−x−2)/(3x²+2x+2) en 0 et en +∞","<p>En 0 : substitution directe, (−2)/2 = <b>−1</b>.</p><p>En +∞ : forme ∞/∞. On garde les termes dominants : 2x²/3x² → <b>2/3</b> (ou on factorise x²).</p>"],
+["lim sin(1/x) en +∞ ; lim cos x/√x en +∞","<p>1/x→0 et sin continue en 0 ⇒ sin(1/x) → <b>0</b>.</p><p>−1/√x ≤ cos x/√x ≤ 1/√x et les deux bornes →0 : gendarmes ⇒ limite <b>0</b>.</p>"],
+["Domaine de définition et de continuité de f=1/sin x, g=1/√(x+1/2), h=ln(x²+x−1)","<p>f : sin x ≠ 0 ⇔ x ∉ πℤ → <b>ℝ \\ πℤ</b>, continue sur ce domaine.</p><p>g : x+1/2 &gt; 0 → <b>]−1/2 ; +∞[</b>.</p><p>h : x²+x−1 &gt; 0, racines (−1±√5)/2 → <b>]−∞ ; (−1−√5)/2[ ∪ ](−1+√5)/2 ; +∞[</b>.</p>"],
+["Réciproques : f(x)=x² sur x>0 ; f(x)=4x+1","<p>x² : y=x² ⇒ x=√y → <b>f⁻¹(x)=√x</b>.</p><p>4x+1 : x=(y−1)/4 → <b>f⁻¹(x)=(x−1)/4</b>.</p>"],
+["f(x)=x²−2x+1, g(x)=3x−2 : f∘g et g∘f","<p>f(g(x)) = (3x−2)²−2(3x−2)+1 = <b>9x²−18x+9</b>.</p><p>g(f(x)) = 3(x²−2x+1)−2 = <b>3x²−6x+1</b>.</p>"],
+["Dérivées à gauche et à droite de |x| en 0","<p>À droite : |x|/x = 1. À gauche : |x|/x = −1. Différentes ⇒ <b>non dérivable en 0</b>.</p>"]
+];
+
+const CH=[["Fonctions d’une variable réelle","Domaine, parité, monotonie, injectivité, composées et réciproques","#4f46e5"],["Limites","Définitions ε–δ, limites classiques, formes indéterminées, gendarmes","#059669"],["Continuité & TVI","Continuité, opérations, théorème des valeurs intermédiaires","#7c3aed"],["Dérivation","Dérivée, tangente, dérivées usuelles, Rolle et l’Hôpital","#d97706"]];
+const cc=i=>i<12?0:i<18?1:i<21?2:3,cq=i=>i<6?0:i<12?1:i<16?2:3,cs=i=>i<6?0:i<10?1:i<12?2:3;
+let tab=location.hash.slice(1)||"cours";
+const TB=[["cours","Fiches de Cours"],["sim","Simulateur & Calculateur"],["fc","Flashcards"],["qcm","QCM Interactif"]];
+function nav(){const k=Object.values(ST.get("fc",{})).filter(x=>x).length;
+$("#tabs").innerHTML=TB.map(([id,n])=>`<button class="tab ${id==tab?"on":""}" onclick="location.hash='${id}'">${n}${id=="fc"?`<span class="bg">${k}/${CARDS.length}</span>`:""}${id=="qcm"?`<span class="bi bg">${QCM.length} Q</span>`:""}</button>`).join("")}
+function go(){tab=location.hash.slice(1)||"cours";if(!TB.some(t=>t[0]==tab))tab="cours";nav();({cours,sim,fc,qcm})[tab]();window.scrollTo(0,0)}
+addEventListener("hashchange",go);
+/* COURS */
+let cf=-1;
+function cours(){const seen=ST.get("seenc",[]);
+$("#v").innerHTML=`<div class=panel><div class="top"><div><span class=tag>Synthèse complète du cours</span><h2 style="margin:8px 0">Fiches de Révision &amp; Rappels</h2><p class=mut style="margin:0">Parcours les 4 chapitres du cours et valide chaque chapitre lu.</p></div><div class=row style="max-width:520px"><button class="chip ${cf<0?"on":""}" onclick="cf=-1;cours()">Tous (4)</button>${CH.map((c,k)=>`<button class="chip ${cf==k?"on":""}" onclick="cf=${k};cours()">${k+1}. ${c[0].split(" ")[0]==="Fonctions"?"Fonctions":c[0].split(" ")[0]}</button>`).join("")}</div></div></div>`+
+CH.map((c,k)=>cf>=0&&cf!=k?"":`<section class=panel><div class=chh style="background:linear-gradient(90deg,${c[2]}18,transparent)"><div class=row style="flex-wrap:nowrap"><div class=num style="background:${c[2]}">0${k+1}</div><div><h3>${c[0]}</h3><div class="mut sm">${c[1]}</div></div></div>${seen.includes(k)?`<button class="btn ok" style="background:var(--grl);color:var(--gr)" onclick="mk(${k})">✓ Chapitre lu</button>`:`<button class=btn onclick="mk(${k})">Marquer comme lu</button>`}</div><div class=grid>${COURS.map((x,i)=>cs(i)==k?`<div class=it><h4 style="color:${c[2]}">${x[0]}</h4>${x[1]}</div>`:"").join("")}</div></section>`).join("")}
+function mk(k){let s=ST.get("seenc",[]);s=s.includes(k)?s.filter(x=>x!=k):[...s,k];ST.set("seenc",s);cours()}
+/* SIMULATEUR */
+const NM={sin:"Math.sin",cos:"Math.cos",tan:"Math.tan",exp:"Math.exp",ln:"Math.log",sqrt:"Math.sqrt",abs:"Math.abs",atan:"Math.atan",floor:"Math.floor",pi:"Math.PI",x:"x"};
+function parse(s){const j=s.replace(/\^/g,"**").replace(/[a-z]+/gi,w=>{if(!(w in NM))throw 0;return NM[w]});if(!/^[0-9a-zA-Z+\-*\/().,\s]*$/.test(j))throw 0;return new Function("x","return "+j)}
+const fmt=n=>isFinite(n)?(Math.abs(n)>1e5?(n>0?"+∞":"−∞"):String(+n.toFixed(4))):"non défini";
+function sim(){$("#v").innerHTML=`<div class=panel><span class=tag>Outil A • Fonction, tangente et dérivabilité</span><h2 style="margin:8px 0">Traceur interactif de f et de sa tangente</h2><p class=mut>Tape une fonction (sin, cos, tan, exp, ln, sqrt, abs, floor, ^) et déplace x₀ pour voir f′(x₀), la dérivée à gauche et à droite.</p>
+<div class=row style="margin-bottom:12px">${["x^2","abs(x)","1/x","floor(x)","sin(x)","x^3-3*x"].map(f=>`<button class=chip onclick="$('#fa').value='${f}';pl()">${f}</button>`).join("")}</div>
+<div class=two><div><label class=sm>f(x) =</label><input type=text id=fa value="x^3-3*x" oninput=pl()><label class=sm>x₀ = <b id=xv></b></label><input type=range id=x0 min=-5 max=5 step=.1 value=1 style="width:100%" oninput=pl()><div class=stat id=sa></div><div id=ve></div></div><div id=gr></div></div></div>
+<div class=panel><span class=tag style="background:var(--grl);color:var(--gr)">Outil B • Limites en un point ou en l’infini</span><h2 style="margin:8px 0">Estimateur numérique de limite</h2><p class=mut>On évalue f très près de x₀ (ou très loin) pour deviner la limite. À toi de la justifier ensuite !</p>
+<div class=row style="margin-bottom:12px">${[["(2*x^2-x-2)/(3*x^2+2*x+2)","inf"],["sin(1/x)","0"],["sin(x)/x","0"],["1/x","0"],["floor(x)","2"]].map(p=>`<button class=chip onclick="$('#fb').value='${p[0]}';$('#xb').value='${p[1]}';lm()">${p[0]} en ${p[1]}</button>`).join("")}</div>
+<div class=two><div><label class=sm>f(x) =</label><input type=text id=fb value="(2*x^2-x-2)/(3*x^2+2*x+2)" oninput=lm()><label class=sm>x₀ (nombre, inf ou -inf)</label><input type=text id=xb value="inf" oninput=lm()><div id=lr></div></div><div class=sc id=lt></div></div></div>`;pl();lm()}
+function pl(){let f;try{f=parse($("#fa").value);f(0)}catch(e){$("#ve").innerHTML=`<div class="fb r">Expression non reconnue.</div>`;return}
+const x0=+$("#x0").value;$("#xv").textContent=x0;const N=400,xs=[],ys=[];for(let i=0;i<=N;i++){const x=-5+10*i/N;xs.push(x);ys.push(f(x))}
+const fin=ys.filter(isFinite).sort((a,b)=>a-b);if(fin.length<2){$("#ve").innerHTML=`<div class="fb r">f n’est définie nulle part sur [−5 ; 5].</div>`;return}
+let lo=fin[Math.floor(fin.length*.03)],hi=fin[Math.floor(fin.length*.97)];if(hi-lo<1e-6){lo-=1;hi+=1}const p=(hi-lo)*.2;lo-=p;hi+=p;
+const X=x=>30+(x+5)/10*470,Y=y=>280-(y-lo)/(hi-lo)*260;let d="",pen=false;
+ys.forEach((y,i)=>{if(!isFinite(y)||(i&&isFinite(ys[i-1])&&Math.abs(y-ys[i-1])>(hi-lo)*.5)){pen=false;if(!isFinite(y))return}d+=(pen?"L":"M")+X(xs[i]).toFixed(1)+" "+Y(y).toFixed(1);pen=true});
+const h=1e-6,y0=f(x0),dr=(f(x0+h)-y0)/h,dl=(y0-f(x0-h))/h,dd=(f(x0+h)-f(x0-h))/(2*h),ok=isFinite(dr)&&isFinite(dl)&&Math.abs(dr-dl)<.02*(1+Math.abs(dr));
+$("#gr").innerHTML=`<svg viewBox="0 0 520 300" role=img aria-label="Graphe de f et tangente"><defs><clipPath id=c><rect x=30 y=20 width=470 height=260 /></clipPath></defs>${lo<0&&hi>0?`<line x1=30 x2=500 y1=${Y(0)} y2=${Y(0)} stroke="#94a3b8"/>`:""}<line x1=${X(0)} x2=${X(0)} y1=20 y2=280 stroke="#94a3b8"/><g clip-path="url(#c)"><path d="${d}" fill=none stroke="#4f46e5" stroke-width=2.5 />${ok?`<line x1=${X(-5)} y1=${Y(y0+dd*(-5-x0))} x2=${X(5)} y2=${Y(y0+dd*(5-x0))} stroke="#059669" stroke-width=2 stroke-dasharray="6 4"/>`:""}</g>${isFinite(y0)?`<circle cx=${X(x0)} cy=${Y(y0)} r=5 fill="#e11d48"/>`:""}</svg>`;
+$("#sa").innerHTML=`<div><small>f(x₀)</small><b>${fmt(y0)}</b></div><div><small>f′ à gauche</small><b>${fmt(dl)}</b></div><div><small>f′ à droite</small><b>${fmt(dr)}</b></div>`;
+$("#ve").innerHTML=!isFinite(y0)?`<div class="fb r"><b>f n’est pas définie en x₀.</b></div>`:ok?`<div class="fb g"><b>Dérivable en x₀</b> : f′(x₀) ≈ ${fmt(dd)}. Tangente : y = ${fmt(dd)}·x + ${fmt(y0-dd*x0)}.</div>`:`<div class="fb r"><b>Non dérivable en x₀</b> : dérivées à gauche et à droite différentes (point anguleux, saut ou tangente verticale).</div>`}
+function lm(){let f,x0;try{f=parse($("#fb").value);f(1);const t=$("#xb").value.trim().toLowerCase().replace("∞","inf");x0=t=="inf"||t=="+inf"?Infinity:t=="-inf"?-Infinity:+t;if(isNaN(x0))throw 0}catch(e){$("#lr").innerHTML=`<div class="fb r">Expression ou point non reconnu.</div>`;$("#lt").innerHTML="";return}
+const inf=!isFinite(x0),rows=[];for(let k=1;k<=6;k++){const s=10**(inf?k+1:-k);rows.push(inf?[x0>0?s:-s,f(x0>0?s:-s)]:[x0-s,f(x0-s),x0+s,f(x0+s)])}
+$("#lt").innerHTML=inf?`<table><tr><th>x</th><th>f(x)</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td></tr>`).join("")}</table>`:`<table><tr><th>x (gauche)</th><th>f(x)</th><th>x (droite)</th><th>f(x)</th></tr>${rows.map(r=>`<tr><td>${+r[0].toFixed(7)}</td><td>${fmt(r[1])}</td><td>${+r[2].toFixed(7)}</td><td>${fmt(r[3])}</td></tr>`).join("")}</table>`;
+const L=rows[5],e=(a,b)=>Math.abs(a-b)<1e-3*(1+Math.abs(a));
+$("#lr").innerHTML=inf?`<div class="fb g"><b>Estimation</b> : lim f(x) ≈ <b>${fmt(L[1])}</b> quand x → ${fmt(x0).replace("+∞","+∞")}.</div>`:(e(L[1],L[3])||(Math.abs(L[1])>1e5&&L[1]*L[3]>0)?`<div class="fb g"><b>Estimation</b> : gauche et droite coïncident → limite ≈ <b>${fmt(L[1])}</b>.</div>`:`<div class="fb r"><b>Limites à gauche (${fmt(L[1])}) et à droite (${fmt(L[3])}) différentes</b> → probablement pas de limite en x₀.</div>`)}
+/* FLASHCARDS */
+let fs=-1,fi=0,fp=false;
+const fl=()=>CARDS.map((c,i)=>i).filter(i=>fs<0||cc(i)==fs);
+function fc(){const L=fl();fi=Math.min(fi,L.length-1);const i=L[fi],c=CARDS[i],d=ST.get("fc",{}),col=CH[cc(i)][2];
+$("#v").innerHTML=`<div class=panel><div class="top"><div><h2 style="font-size:20px">Flashcards Mémoire (Recto / Verso)</h2><p class="mut sm" style="margin:2px 0 0">Clique sur la carte (ou appuie sur <kbd>Espace</kbd>) pour révéler la réponse.</p></div><div class=row><select onchange="fs=+this.value;fi=0;fp=false;fc()"><option value=-1>Tous les chapitres (${CARDS.length} cartes)</option>${CH.map((c,k)=>`<option value=${k} ${fs==k?"selected":""}>Ch. ${k+1} : ${c[0]}</option>`).join("")}</select><button class=btn onclick="ST.set('fc',{});fc();nav()">Réinitialiser</button></div></div></div>
+<div class=mid><div class="row rs sm" style="font-weight:600;margin-bottom:8px"><span class=mut>Carte ${fi+1} / ${L.length}</span><span class=tag style="background:${d[i]==1?"var(--grl)":"var(--bg)"};color:${d[i]==1?"var(--gr)":"var(--fg)"}">${d[i]==1?"Maîtrisé":"À réviser"}</span></div>
+<div class="fc ${fp?"back":""}" tabindex=0 onclick="fp=!fp;fc()"><div class=t><span class=tag ${fp?'style="background:rgba(255,255,255,.2);color:#fff"':""}>${fp?"Réponse du cours":"Ch. "+(cc(i)+1)+" : "+CH[cc(i)][0]}</span><span>${fp?"Cliquer pour revoir la question":"Cliquer pour retourner"}</span></div><p>${fp?c[1]:c[0]}</p><div class=sm style="opacity:.7">${fp?"Évalue ta mémorisation ci-dessous":"Question"}</div></div>
+<div class="row" style="margin-top:16px;justify-content:center"><button class=btn onclick="fm(-1)" ${fi==0?"disabled":""}>← Précédente</button><button class="btn am" onclick="fr(0)">À revoir</button><button class="btn ok" onclick="fr(1)">✓ Maîtrisé</button><button class=btn onclick="fm(1)" ${fi>=L.length-1?"disabled":""}>Suivante →</button></div></div>`}
+function fm(n){fi=Math.max(0,Math.min(fl().length-1,fi+n));fp=false;fc()}
+function fr(v){const d=ST.get("fc",{});d[fl()[fi]]=v;ST.set("fc",d);nav();fm(1);if(fi>=fl().length-1)fc()}
+addEventListener("keydown",e=>{if(tab=="fc"&&e.key==" "&&!/SELECT|BUTTON|INPUT/.test(document.activeElement.tagName)){e.preventDefault();fp=!fp;fc()}});
+/* QCM */
+let qt=-1,qm="train",qs=[],qp=0,qa=[],qd=false;const LT="ABCD";
+function qstart(){qs=QCM.map((x,i)=>i).filter(i=>qt<0||cq(i)==qt).sort(()=>Math.random()-.5);qp=0;qa=[];qd=false;qcm()}
+function qcm(){if(!qs.length)return qstart();const n=qs.length,tr=qm=="train",sc=qs.filter((q,i)=>qa[i]==QCM[q][2]).length,an=qa.filter(x=>x!=null).length;
+let h=`<div class=panel><div class=top><div><h2 style="font-size:21px">QCM Interactif — Évaluation &amp; Entraînement</h2><p class="mut sm" style="margin:2px 0 0">${QCM.length} questions couvrant tout le cours.</p></div><div class=row><select onchange="qt=+this.value;qstart()"><option value=-1>Tous les thèmes (${QCM.length} questions)</option>${CH.map((c,k)=>`<option value=${k} ${qt==k?"selected":""}>Ch. ${k+1} : ${c[0]}</option>`).join("")}</select><select onchange="qm=this.value;qstart()"><option value=train ${tr?"selected":""}>Mode Entraînement (correction immédiate)</option><option value=exam ${tr?"":"selected"}>Mode Examen (bilan à la fin)</option></select><button class="btn pri" onclick="qstart()">Mélanger &amp; Recommencer</button></div></div></div><div class=mid>`;
+h+=`<div class=panel style="padding:14px 20px"><div class="row rs sm" style="font-weight:700"><span>Question ${qd?n:qp+1} sur ${n}</span><span style="color:var(--ind)">${tr?`Score : ${sc} / ${n}`:`Répondu : ${an} / ${n}`}</span></div><div class=prog><i style="width:${(qd?n:qp+1)/n*100}%"></i></div></div>`;
+if(qd){const p=Math.round(sc/n*100);h+=`<div class=panel><div class=big><span class="tag" style="background:var(--grl);color:var(--gr)">Bilan terminé</span><div>${sc} / ${n} (${p} %)</div><p class=mut>${p>=80?"Excellent : tu maîtrises l’essentiel du cours.":p>=50?"Bien, mais reprends les points marqués « À revoir ».":"Encore un peu d’entraînement : relis les fiches et teste le simulateur."}</p></div>`+qs.map((q,i)=>{const x=QCM[q],g=qa[i]==x[2];return`<div class="res ${g?"g":"r"}"><span class=tg>${g?"Correct":"À revoir"}</span><b class=q>Q${i+1}. ${x[0]}</b><br>${qa[i]!=null?`Ta réponse : <b>${LT[qa[i]]} — ${x[1][qa[i]]}</b>`:"Pas de réponse"}${g?"":`<br>Bonne réponse : <b style="color:var(--gr)">${LT[x[2]]} — ${x[1][x[2]]}</b>`}<br><span class=mut>${x[3]}</span></div>`}).join("")+`<div style="text-align:center"><button class="btn pri" onclick="qstart()">Recommencer le QCM</button></div></div>`;ST.set("best",Math.max(ST.get("best",0),sc))}
+else{const q=qs[qp],x=QCM[q],a=qa[qp],lock=tr&&a!=null;
+h+=`<div class=panel><div class="row rs" style="margin-bottom:12px"><span class=tag>Ch. ${cq(q)+1} : ${CH[cq(q)][0]}</span><span class="mut sm">Cours</span></div><h3 style="font-size:18px">${x[0]}</h3>${x[1].map((o,j)=>`<button class="opt ${lock?(j==x[2]?"good":j==a?"bad":"dim"):a==j?"sel":""}" onclick="qpick(${j})" ${lock?"disabled":""}><span class=l>${LT[j]}</span>${o}</button>`).join("")}${lock?`<div class="fb ${a==x[2]?"g":"r"}"><b>${a==x[2]?"✓ Bonne réponse !":"✗ Réponse incorrecte."}</b> ${x[3]}</div>`:""}<div class="row rs" style="border-top:1px solid var(--bd);padding-top:14px;margin-top:8px"><button class=btn onclick="qp--;qcm()" ${qp==0?"disabled":""}>← Précédente</button><button class="btn dk" onclick="qnext()">${qp==n-1?(tr?"Voir le score":"Terminer le bilan"):"Question suivante →"}</button></div></div>`}
+$("#v").innerHTML=h+"</div>"}
+function qpick(j){qa[qp]=j;qcm()}
+function qnext(){if(qp==qs.length-1)qd=true;else qp++;qcm()}
+$("#v").innerHTML="";go();
+</script></body></html>
